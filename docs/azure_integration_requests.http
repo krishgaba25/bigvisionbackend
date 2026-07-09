@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:8000
+@apiPrefix = /api/v1
+
+# Replace with an admin bearer token from POST /api/v1/auth/login response.
+@adminToken = PASTE_ADMIN_ACCESS_TOKEN
+
+### 1) Login (optional helper to get access_token)
+POST {{baseUrl}}{{apiPrefix}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "PASTE_ADMIN_EMAIL",
+  "password": "PASTE_ADMIN_PASSWORD"
+}
+
+### 2) Test Azure credentials (does not save integration)
+POST {{baseUrl}}{{apiPrefix}}/integrations/azure/test
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tenant_id": "PASTE_TENANT_ID",
+  "subscription_id": "PASTE_SUBSCRIPTION_ID",
+  "client_id": "PASTE_CLIENT_ID",
+  "client_secret": "PASTE_CLIENT_SECRET"
+}
+
+### 3) Connect Azure integration (saves encrypted credentials)
+POST {{baseUrl}}{{apiPrefix}}/integrations/azure/connect
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tenant_id": "PASTE_TENANT_ID",
+  "subscription_id": "PASTE_SUBSCRIPTION_ID",
+  "client_id": "PASTE_CLIENT_ID",
+  "client_secret": "PASTE_CLIENT_SECRET"
+}
+
+### 4) Negative test example (invalid secret)
+POST {{baseUrl}}{{apiPrefix}}/integrations/azure/test
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "tenant_id": "PASTE_TENANT_ID",
+  "subscription_id": "PASTE_SUBSCRIPTION_ID",
+  "client_id": "PASTE_CLIENT_ID",
+  "client_secret": "INVALID_SECRET_FOR_TEST"
+}
